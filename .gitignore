@@ -1,0 +1,29 @@
+# Build output
+target/
+/dist/
+/.nsh/
+
+# Original macOS package (not part of this project)
+Linza.dmg
+
+# Large model and runtime binaries
+resources/models/*.gguf
+resources/models/*.bin
+resources/llama/*.exe
+resources/llama/*.dll
+resources/llama/*.lib
+resources/llama/*.exp
+resources/llama/*.zip
+resources/llama/*.tar*
+resources/llama/*.7z
+
+# Local artifacts
+*.log
+window-*.png
+selftest.json
+*.nshc
+
+# OS / editors
+Thumbs.db
+.DS_Store
+desktop.ini

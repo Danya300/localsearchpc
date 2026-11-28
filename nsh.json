@@ -1,0 +1,20 @@
+{
+  "name": "LocalSearchPC",
+  "id": "app.localsearchpc.windows",
+  "version": "1.0.0",
+  "build": 1,
+  "icon": "icon.png",
+  "appearance": "dark",
+  "window": {
+    "title": "LocalSearchPC",
+    "defaultSize": { "width": 1180, "height": 800 },
+    "minSize": { "width": 900, "height": 600 },
+    "defaultVisible": true,
+    "titleBar": { "style": "hidden", "height": 46 }
+  },
+  "dependencies": {
+    "localsearchpc-native": {
+      "path": "ext/localsearchpc-native"
+    }
+  }
+}

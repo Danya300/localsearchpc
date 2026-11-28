@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "packages": [
+    {
+      "name": "localsearchpc-native",
+      "version": "0.1.0",
+      "path": "ext/localsearchpc-native",
+      "module": "localsearchpc-native"
+    }
+  ]
+}

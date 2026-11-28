@@ -1,0 +1,14 @@
+EmbeddingGemma 2 by Google DeepMind
+Model source: https://huggingface.co/google/embeddinggemma-2
+Q8_0 conversion: https://huggingface.co/ggml-org/embeddinggemma-2-GGUF
+Pinned conversion revision: bfcd298762cc34d0357ece5ebdd31791a3a374d8
+
+Both model cards identify the license as Apache License 2.0.
+The accompanying LICENSE-Apache-2.0 contains the license text.
+Loopa does not modify the GGUF weights. They are verified by SHA256 before use.
+Weights are distributed/downloaded separately from the inference executable.
+
+The runtime and preprocessing adapt DigUp by Abdur Rahim, snapshot
+6faa29e4c315a3a591de1b41bd78751bdf39588d, under the accompanying LICENSE-DigUp.
+Loopa changes: isolated bounded JSON-lines protocol, explicit model directory,
+model integrity validation, runtime errors and process-supervision integration.

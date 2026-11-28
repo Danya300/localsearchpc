@@ -1,0 +1,1 @@
+Meeting notes about the Windows semantic search project and its release plan.
