@@ -34,14 +34,18 @@ resources/models/embeddinggemma-2-Q8_0.gguf
 
 ## llama.cpp
 
-Нужна Windows x64 сборка llama.cpp с `llama-server.exe` и DLL. Положите exe и все DLL
-в `resources/llama/`. Приложение запускает:
+Нужна Windows x64 **Vulkan**-сборка llama.cpp с `llama-server.exe` и DLL, включая
+`ggml-vulkan.dll`. Положите exe и все DLL в `resources/llama/`. Приложение запускает:
 
 ```text
 llama-server.exe -m ...\embeddinggemma-2-Q8_0.gguf --embeddings --pooling mean
   -c 2048 -b 2048 -ub 512 -np 1 --host 127.0.0.1 --port <свободный>
-  --no-webui --no-mmproj -ngl 0
+  --no-webui --no-mmproj -ngl 99
 ```
+
+Если `ggml-vulkan.dll` найден, приложение включает GPU (`-ngl 99`); если Vulkan
+недоступен, автоматически перезапускает модель на CPU (`-ngl 0`). Принудительно
+отключить GPU можно переменной `LOCALSEARCHPC_GPU_LAYERS=0`.
 
 Лицензия llama.cpp — MIT, текст в `resources/llama/LICENSE-llama.cpp`.
 

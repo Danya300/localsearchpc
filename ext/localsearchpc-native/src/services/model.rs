@@ -41,6 +41,7 @@ pub struct ModelService {
     server_path: PathBuf,
     model_path: PathBuf,
     log_path: PathBuf,
+    gpu_layers: i32,
     inner: Mutex<Inner>,
     start_lock: Mutex<()>,
     status: Mutex<ModelStatus>,
@@ -51,10 +52,22 @@ impl ModelService {
         if let Some(parent) = log_path.parent() {
             let _ = fs::create_dir_all(parent);
         }
+        let gpu_layers = std::env::var("LOCALSEARCHPC_GPU_LAYERS")
+            .ok()
+            .and_then(|value| value.parse::<i32>().ok())
+            .map(|value| value.max(0))
+            .unwrap_or_else(|| {
+                let has_vulkan = server_path
+                    .parent()
+                    .map(|dir| dir.join("ggml-vulkan.dll").exists())
+                    .unwrap_or(false);
+                if has_vulkan { 99 } else { 0 }
+            });
         Self {
             server_path,
             model_path,
             log_path,
+            gpu_layers,
             inner: Mutex::new(Inner {
                 child: None,
                 port: None,
@@ -117,11 +130,40 @@ impl ModelService {
             return Err(anyhow!(message));
         }
 
-        self.set_status("starting", "Запуск локальной модели…", None);
+        if self.gpu_layers > 0 {
+            match self.start_with_layers(self.gpu_layers) {
+                Ok(()) => return Ok(()),
+                Err(gpu_err) => {
+                    self.stop();
+                    self.set_status(
+                        "starting",
+                        "GPU недоступен, запускаю на CPU…",
+                        Some(gpu_err.to_string()),
+                    );
+                    return self.start_with_layers(0).map_err(|cpu_err| {
+                        anyhow!("GPU: {gpu_err}; CPU: {cpu_err}")
+                    });
+                }
+            }
+        }
+        self.start_with_layers(0)
+    }
+
+    fn start_with_layers(&self, gpu_layers: i32) -> Result<()> {
+        self.set_status(
+            "starting",
+            if gpu_layers > 0 {
+                "Запуск локальной модели на GPU…"
+            } else {
+                "Запуск локальной модели на CPU…"
+            },
+            None,
+        );
         let port = free_port().context("Не удалось найти свободный порт")?;
         let log = File::create(&self.log_path).context("Не удалось создать лог модели")?;
         let stdout = log.try_clone().context("Не удалось открыть лог модели")?;
         let port_string = port.to_string();
+        let gpu_layers_string = gpu_layers.to_string();
         let mut command = Command::new(&self.server_path);
         command
             .current_dir(
@@ -151,7 +193,7 @@ impl ModelService {
                 "--no-webui",
                 "--no-mmproj",
                 "-ngl",
-                "0",
+                &gpu_layers_string,
             ])
             .stdin(Stdio::null())
             .stdout(Stdio::from(stdout))
@@ -181,7 +223,15 @@ impl ModelService {
                     if let Ok(mut inner) = self.inner.lock() {
                         inner.ready = true;
                     }
-                    self.set_status("ready", "Локальная модель готова", None);
+                    self.set_status(
+                        "ready",
+                        if gpu_layers > 0 {
+                            "Локальная модель готова (GPU)"
+                        } else {
+                            "Локальная модель готова (CPU)"
+                        },
+                        None,
+                    );
                     return Ok(());
                 }
             }

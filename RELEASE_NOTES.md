@@ -9,6 +9,8 @@
 
 - Нативный интерфейс Native Shell (Win32/Direct2D), тёмная тема, русский язык.
 - Семантический поиск на EmbeddingGemma 2 (768-мерные векторы) через локальный llama.cpp.
+- **GPU-ускорение через Vulkan** (`-ngl 99`) с автоматическим откатом на CPU; на RTX 5070
+  эмбеддинги примерно в 2.4 раза быстрее, чем на CPU.
 - Гибридный рейтинг: вектор + FTS5 + имя/путь файла.
 - Русский стемминг и синонимы.
 - Фильтры: видео, фото, документы, таблицы, презентации, музыка, архивы, код, pdf, word, excel.
@@ -34,11 +36,11 @@
 
 | Файл | Размер | SHA256 |
 |---|---|---|
-| `LocalSearchPC-Setup-1.0.0.exe` | 321 369 410 байт | `D7AAF7A5092EDDA55F92580813AEF6F678A47DBBDBB57887418DFC4A5BC7D8EE` |
-| `LocalSearchPC-1.0.0-windows-x64.zip` | 321 796 768 байт | `1D966E01EC657AD81D078DF457022B4FF0AB5CFE1119CD889CD52FF5553A039B` |
+| `LocalSearchPC-Setup-1.0.0.exe` | 335 214 626 байт | `4345A8BC72F2810EDBA608B3B63F13AB7950F77E39164D3504EFF68E117A8761` |
+| `LocalSearchPC-1.0.0-windows-x64.zip` | 335 812 973 байт | `58A7134A6FF9AF96FCAB9E3BE4435BBAAEE4E119B64D11EAF364C5C3F568B502` |
 
 Портативный `LocalSearchPC.exe` (внутри zip): SHA256
-`7B4655C760BD308BB967BEC47110F29031D895D16EB3C6ACC46A94285AD8BF9D`.
+`8C6035DC7171BC8D2FA651DE98EB3D9DA1F28B9315684534DB60F0A1C90362EB`.
 
 `SHA256SUMS.txt` приложен отдельно.
 
